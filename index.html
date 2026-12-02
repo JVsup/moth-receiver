@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe5">
+  <meta name="description" content="An illustrated field receiver for five imaginary moths. Tune the dial and hear a score cut from the markings on each wing.">
+  <title>The Moth Receiver · Unsupervised Art Lab</title>
+  <link rel="icon" type="image/png" href="assets/pressmark.png">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/receiver.css">
+  <script defer src="assets/specimens.js"></script>
+  <script defer src="assets/sound.js"></script>
+  <script defer src="assets/receiver.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#receiver">Skip to receiver</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="imprint" href="#top"><img src="assets/pressmark.png" alt="" width="34" height="34"><span>Unsupervised Art Lab</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#receiver" aria-current="location">Receiver</a>
+        <a href="#field-index">Field index</a>
+        <a href="#notebook">Notebook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell introduction">
+      <div>
+        <p class="eyebrow intro-kicker"><span class="rule"></span> Experiments in imaginary acoustics</p>
+        <h1>The Moth <em>Receiver</em></h1>
+      </div>
+      <p class="lede">Five imaginary moths occupy the quiet end of the dial. Tune in to hear the markings on their wings.</p>
+    </div>
+
+    <section class="shell" id="receiver" aria-label="Interactive moth receiver">
+      <div class="instrument">
+        <div class="case-rail">
+          <div class="case-name"><i class="screw" aria-hidden="true"></i><span>Entomological receiver</span><span class="model">MR–01</span></div>
+          <div class="case-status"><i class="meter" id="level" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span id="lock">Signal locked</span><i class="screw" aria-hidden="true"></i></div>
+        </div>
+        <div class="instrument-body">
+          <figure class="glass" aria-label="Specimen on the receiver glass">
+            <canvas class="graticule" aria-hidden="true"></canvas>
+            <div class="specimen-object">
+              <img id="plate" width="1040" height="570" src="assets/plates/ember.webp" alt="Copper forewings with rippling bands shelter a pair of burnt-orange hindwings." fetchpriority="high">
+              <canvas id="needle" aria-hidden="true"></canvas>
+            </div>
+            <div class="glass-caption glass-top"><span class="registration" aria-hidden="true"></span>Dorsal view</div>
+            <span class="glass-cross" aria-hidden="true"></span>
+            <div class="glass-caption scale"><i id="scale-line"></i>10 mm</div>
+            <span class="glass-caption plate-ticket" id="specimen-code">MR / 01</span>
+          </figure>
+          <div class="control-deck">
+            <div class="specimen-heading">
+              <p class="eyebrow deck-kicker" id="specimen-label">Tuned specimen</p>
+              <h2 id="station-name">Ember Underwing</h2>
+              <p class="latin" id="latin" lang="la">Cinerala lucerna</p>
+            </div>
+            <div class="tuner">
+              <div class="dial-label"><label for="dial" class="eyebrow">Frequency</label><output id="readout" for="dial">88.4 <small>MHz</small></output></div>
+              <input id="dial" type="range" min="88" max="108" step="0.1" value="88.4" aria-valuetext="88.4 megahertz, Ember Underwing">
+              <div class="tick-legend" aria-hidden="true"><span>88</span><span>98</span><span>108</span></div>
+            </div>
+            <div class="controls">
+              <button type="button" class="listen" id="listen" aria-pressed="false"><i class="play-icon" aria-hidden="true"></i><span id="listen-copy">Listen in</span></button>
+              <div class="skip-stations" role="group" aria-label="Change station">
+                <button type="button" id="previous" aria-label="Previous station" title="Previous station"><i class="transport previous" aria-hidden="true"></i></button>
+                <button type="button" id="next" aria-label="Next station" title="Next station"><i class="transport next" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <p class="audio-error" id="audio-error" role="status" hidden></p>
+          </div>
+        </div>
+        <div class="trace-rail">
+          <div class="trace-readout"><span class="eyebrow">Wing trace</span><canvas id="trace" role="img" aria-label="Ink density sampled along the forewing"></canvas></div>
+          <a class="field-print" id="field-print" href="assets/prints/ember.png"><i class="paper-icon" aria-hidden="true"></i>Field print</a>
+        </div>
+      </div>
+      <noscript><p>The receiver uses JavaScript to tune and play. The five illustrated field prints are available below.</p></noscript>
+      <p class="sr-only" role="status" aria-live="polite" id="announcement"></p>
+    </section>
+
+    <section class="shell index-section" id="field-index" aria-labelledby="index-title">
+      <div class="section-head"><h2 id="index-title">Field index</h2><p>Select a specimen to tune the receiver.</p></div>
+      <div class="specimen-index" aria-label="Specimens">
+        <a class="specimen-entry" data-slug="ember" href="assets/prints/ember.png" aria-current="true">
+          <span class="thumb"><img src="assets/plates/ember.webp" width="1040" height="570" alt="" loading="lazy"></span>
+          <span class="entry-name">Ember Underwing</span><span class="entry-frequency">88.4 MHz</span>
+        </a>
+        <a class="specimen-entry" data-slug="lichen" href="assets/prints/lichen.png">
+          <span class="thumb"><img src="assets/plates/lichen.webp" width="1040" height="570" alt="" loading="lazy"></span>
+          <span class="entry-name">Lichen Looper</span><span class="entry-frequency">92.1 MHz</span>
+        </a>
+        <a class="specimen-entry" data-slug="comet" href="assets/prints/comet.png">
+          <span class="thumb"><img src="assets/plates/comet.webp" width="1040" height="570" alt="" loading="lazy"></span>
+          <span class="entry-name">Pale Comet</span><span class="entry-frequency">96.7 MHz</span>
+        </a>
+        <a class="specimen-entry" data-slug="velvet" href="assets/prints/velvet.png">
+          <span class="thumb"><img src="assets/plates/velvet.webp" width="1040" height="570" alt="" loading="lazy"></span>
+          <span class="entry-name">Velvet Relay</span><span class="entry-frequency">101.3 MHz</span>
+        </a>
+        <a class="specimen-entry" data-slug="tiger" href="assets/prints/tiger.png">
+          <span class="thumb"><img src="assets/plates/tiger.webp" width="1040" height="570" alt="" loading="lazy"></span>
+          <span class="entry-name">Porcelain Tiger</span><span class="entry-frequency">105.8 MHz</span>
+        </a>
+      </div>
+      <div class="field-record">
+        <div class="field-quote"><h3 class="eyebrow">Field note <span id="record-freq">/ 88.4 MHz</span></h3><p id="field-note">It spends the night against the greenhouse glass. By morning the tomatoes have learned a little of its tune.</p></div>
+        <dl class="facts"><div><dt>Wingspan</dt><dd id="wingspan">74 mm</dd></div><div><dt>Voice</dt><dd id="voice">Cinder bells</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="shell notebook-section" id="notebook" aria-labelledby="notebook-title">
+      <div class="section-head"><h2 id="notebook-title">From the <em>notebook</em></h2></div>
+      <div class="notebook-spread">
+        <figure class="coil-figure">
+          <canvas id="coil-drawing" width="760" height="348" role="img" aria-label="The first oscillator study, two copper coils crossing in the middle"></canvas>
+          <figcaption><a href="studies/crossed-carriers.html">Open the crossed-carrier study</a></figcaption>
+        </figure>
+        <div class="bench-pages">
+          <details open><summary>A wire with ambitions</summary><p>I fed two oscillators into opposite axes and waited for wings. At every spacing the wire tied a different bow. I kept the coil and moved the needle.</p></details>
+          <details><summary>Making a wing playable</summary><p>I printed each wing from ribs, bands of pigment, and thousands of short strokes. A pickup crosses the right forewing in 24 steps. Lighter ink lifts the pitch. Two nearly identical patches can leave a rest.</p></details>
+          <details><summary>A moth in stereo</summary><p>The right wing plays from the body toward the tip. Its mirror answers from the left, reading the same cut backward. Pale Comet holds one note for so long that its eyespot sounds like a hole in the paper.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell colophon"><span><img src="assets/pressmark.png" width="22" height="22" alt="">Unsupervised Art Lab</span><a href="#top">Back to the receiver</a></footer>
+
+  <dialog id="print-dialog" aria-labelledby="print-title">
+    <div class="print-head"><h2 id="print-title">Field print</h2><button type="button" id="close-print">Close <span aria-hidden="true">×</span></button></div>
+    <div class="print-sheet"><img id="print-image" width="1400" height="1000" alt=""></div>
+    <div class="print-foot"><p id="print-caption"></p><a id="download" download>Save PNG</a></div>
+  </dialog>
+</body>
+</html>

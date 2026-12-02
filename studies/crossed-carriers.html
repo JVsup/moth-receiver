@@ -13,12 +13,14 @@
   input { flex: 1; accent-color: #e88751 }
   canvas { width: 100%; aspect-ratio: 1.8; margin: 1rem 0; border-block: 1px solid #5b6258 }
   a { color: #deb384 }
+  .return { display: inline-block; margin-top: 1.6rem; font: .9rem/1.5 monospace; text-underline-offset: .25em }
 </style>
 <main>
   <h1>Crossed carriers</h1>
   <p>Two tones go in at right angles. Somewhere in the interference there ought to be a pair of wings.</p>
   <canvas width="1120" height="620" role="img" aria-label="Two mirrored bundles of copper oscillator lines"></canvas>
   <label>Coil spacing <input type="range" min="14" max="90" value="44"></label>
+  <a class="return" href="../index.html#notebook">Return to the notebook</a>
 </main>
 <script>
   const canvas = document.querySelector('canvas');
