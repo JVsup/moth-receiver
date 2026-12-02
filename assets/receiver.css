@@ -77,10 +77,14 @@ h1 em { padding-right: .04em }
 .registration { width: .52rem; height: .52rem; border: 1px solid #aeb8a1; border-radius: 50%; position: relative }
 .registration::before, .registration::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: #aeb8a1 }
 .registration::before { width: .82rem; height: 1px }.registration::after { height: .82rem; width: 1px }
-.glass-cross { position: absolute; top: 1.35rem; right: 1.3rem; width: .7rem; height: .7rem; background: linear-gradient(#9aa58d,#9aa58d) center / 100% 1px no-repeat, linear-gradient(#9aa58d,#9aa58d) center / 1px 100% no-repeat }
 .scale { bottom: 1.11rem; left: 1.27rem; letter-spacing: .025em; text-transform: none }
 .scale i { display: inline-block; width: 3.7rem; height: .39rem; border: 1px solid #aeb9a0; border-top: 0; transform: translateY(-2px) }
-.plate-ticket { bottom: 1.11rem; right: 1.3rem }
+.plate-ticket { top: 1.15rem; right: 1.3rem }
+.hand-switch { position: absolute; bottom: .7rem; right: 1rem; z-index: 3; display: inline-flex; gap: .55rem; align-items: center; min-height: 2rem; padding: .2rem .52rem; background: #222d26; color: #d7ddcb; border: 1px solid #65715e; border-radius: 2px; font-size: .82rem }
+.hand-switch[hidden] { display: none }
+.hand-switch:hover { color: #ffce9d; border-color: #b9a489 }
+.stylus-icon { display: inline-block; width: .55rem; height: .78rem; border-right: 2px solid currentColor; transform: rotate(38deg); position: relative; margin-right: .15rem }
+.stylus-icon::after { content: ""; width: .31rem; height: .17rem; position: absolute; bottom: 0; right: -2px; background: currentColor }
 .control-deck { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.5rem, 2.45vw, 2.4rem); background: linear-gradient(118deg, #292e28, #242a25) }
 .deck-kicker { color: #e7a37a; display: flex; align-items: center; gap: .52rem; font-size: .76rem }
 .deck-kicker::before { content: ""; width: .38rem; height: .38rem; background: currentColor; border-radius: 50% }
@@ -165,6 +169,20 @@ dialog::backdrop { background: #111a16bd }
 .print-sheet img { width: auto; height: auto; max-width: 100%; max-height: 68svh; display: block; box-shadow: 0 2px 6px #34332b3d }
 .print-foot p { font-size: .91rem; color: var(--soft) }
 .print-foot a { display: inline-block; background: var(--ink); color: var(--paper); padding: .49rem .85rem; text-decoration: none; white-space: nowrap; font-size: .91rem }
+#hand-dialog { width: min(48rem, calc(100% - 1.5rem)) }
+#hand-dialog .print-head .eyebrow { color: var(--red); margin: .15rem 0 .25rem }
+.hand-instructions { padding: .7rem 1rem; font-size: .95rem; line-height: 1.4; color: var(--soft) }
+.hand-bed { position: relative; width: 100%; aspect-ratio: 1040 / 570; background-color: #25322b; background-image: linear-gradient(#98a48316 1px, transparent 1px),linear-gradient(90deg, #98a48316 1px, transparent 1px); background-size: 4% 7.3% }
+.hand-bed img, .hand-bed canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+.hand-bed canvas { touch-action: none; cursor: crosshair }
+.hand-bed canvas:focus-visible { outline: 2px solid #e6a674; outline-offset: -3px }
+.hand-readings { display: flex; justify-content: space-between; gap: .7rem; font: .81rem/1.35 var(--mono); color: var(--soft); padding: .7rem 1rem; border-bottom: 1px solid var(--rule) }
+.hand-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .8rem 1rem }
+.hand-actions button { padding: .47rem .85rem; min-height: 2.5rem; color: var(--ink); background: transparent; border: 1px solid #aaa995; border-radius: 2px; font-size: .9rem }
+.hand-actions button:first-child { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+.hand-actions button:last-child { margin-left: auto }
+.hand-actions button:disabled { opacity: .46; cursor: default }
+.hand-feedback { padding: 0 1rem .7rem; font-size: .9rem; color: var(--red) }
 @media (min-width: 90rem) { .introduction { padding-top: 3.6rem; padding-bottom: 2.7rem } }
 @media (max-width: 59rem) {
   .introduction { grid-template-columns: minmax(0,1fr) minmax(11rem, 14rem); gap: 1.2rem }
@@ -211,8 +229,8 @@ dialog::backdrop { background: #111a16bd }
   .model, .case-status .screw { display: none }
   .glass { aspect-ratio: 1.57 }
   .glass-top { top: .72rem; left: .82rem }
-  .glass-cross { top: .8rem; right: .8rem }
-  .scale { bottom: .7rem; left: .8rem }.plate-ticket { bottom: .7rem; right: .8rem }
+  .scale { bottom: .9rem; left: .8rem }.plate-ticket { top: .72rem; right: .8rem }
+  .hand-switch { bottom: .4rem; right: .63rem; min-height: 1.8rem }
   .control-deck { grid-template-columns: 1fr; gap: .95rem; padding: 1.1rem 1rem 1.15rem }
   .specimen-heading { display: block }
   .control-deck h2 { font-size: 2.25rem }

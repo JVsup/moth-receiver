@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="assets/receiver.css">
   <script defer src="assets/specimens.js"></script>
   <script defer src="assets/sound.js"></script>
+  <script defer src="assets/pickup-maps.js"></script>
+  <script defer src="assets/hand.js"></script>
   <script defer src="assets/receiver.js"></script>
 </head>
 <body id="top">
@@ -49,9 +51,9 @@
               <canvas id="needle" aria-hidden="true"></canvas>
             </div>
             <div class="glass-caption glass-top"><span class="registration" aria-hidden="true"></span>Dorsal view</div>
-            <span class="glass-cross" aria-hidden="true"></span>
-            <div class="glass-caption scale"><i id="scale-line"></i>10 mm</div>
             <span class="glass-caption plate-ticket" id="specimen-code">MR / 01</span>
+            <div class="glass-caption scale"><i id="scale-line"></i>10 mm</div>
+            <button type="button" class="hand-switch" id="open-hand" hidden><i class="stylus-icon" aria-hidden="true"></i>Play the wing</button>
           </figure>
           <div class="control-deck">
             <div class="specimen-heading">
@@ -135,6 +137,18 @@
     <div class="print-head"><h2 id="print-title">Field print</h2><button type="button" id="close-print">Close <span aria-hidden="true">×</span></button></div>
     <div class="print-sheet"><img id="print-image" width="1400" height="1000" alt=""></div>
     <div class="print-foot"><p id="print-caption"></p><a id="download" download>Save PNG</a></div>
+  </dialog>
+
+  <dialog id="hand-dialog" aria-labelledby="hand-title">
+    <div class="print-head"><div><p class="eyebrow">Hand pickup</p><h2 id="hand-title">Play the wing</h2></div><button type="button" id="close-hand">Close <span aria-hidden="true">×</span></button></div>
+    <p class="hand-instructions" id="hand-instructions">Drag across the wing to cut a tune. On a keyboard, move with the arrow keys and press Space to sound a mark.</p>
+    <div class="hand-bed">
+      <img id="hand-plate" width="1040" height="570" alt="">
+      <canvas id="hand-surface" tabindex="0" role="application" aria-label="Playable moth wing" aria-describedby="hand-instructions"></canvas>
+    </div>
+    <div class="hand-readings"><output id="hand-reading"></output><span id="cut-count">0 marks</span></div>
+    <div class="hand-actions"><button type="button" id="replay-cut" disabled>Replay cut</button><button type="button" id="save-cut" disabled>Save WAV</button><button type="button" id="clear-cut" disabled>Clear</button></div>
+    <p id="hand-status" class="sr-only" role="status"></p>
   </dialog>
 </body>
 </html>

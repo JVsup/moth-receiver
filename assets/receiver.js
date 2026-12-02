@@ -355,7 +355,8 @@
     const station = stations[nearest];
     const path = 'assets/prints/' + station.slug + '.png';
     byId('print-image').src = path;
-    byId('print-image').alt = 'Field print of ' + station.name + '. ' + station.description + ' ' + station.habitat;
+    byId('print-image').alt = 'Field print of ' + station.name + ' at ' + station.frequency +
+      ' megahertz. ' + station.description + ' ' + station.note + ' The 24 marks below trace the right forewing.';
     byId('print-caption').textContent = station.name + ' · ' + station.frequency.toFixed(1) + ' MHz';
     byId('download').href = path;
     byId('download').download = station.slug + '-field-print.png';
@@ -384,6 +385,7 @@
   window.addEventListener('scroll', locate, {passive:true});
   const param = new URLSearchParams(location.search).get('dial');
   setFrequency(param !== null && param.trim() && Number.isFinite(Number(param)) ? Number(param) : stations[0].frequency);
+  window.installMothPickup(sound, () => stations[nearest], hush);
   drawCoils();
   if (typeof ResizeObserver === 'function') {
     const observer = new ResizeObserver(repaint);

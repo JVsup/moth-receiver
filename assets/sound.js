@@ -11,16 +11,18 @@
     tiger:  { type: 'sine',     attack: .003, tail: .28, partials: [[1, 1], [2.42, .39], [4.51, .22]] },
   };
 
-  function playMark(ctx, destination, station, index, left, time) {
-    const value = station.score[index];
-    const previous = station.score[Math.max(0, index - 1)];
+  function frequencyFor(station, value) {
     const degree = Math.min(intervals.length - 1, Math.floor(value * intervals.length));
-    const pitch = station.root * 2 ** (intervals[degree] / 12);
+    return station.root * 2 ** (intervals[degree] / 12);
+  }
+
+  function playMark(ctx, destination, station, value, previous, pan, time) {
+    const pitch = frequencyFor(station, value);
     const voice = voices[station.slug];
     const accent = .115 + Math.min(.09, Math.abs(value - previous) * .30);
     const tail = voice.tail * (.75 + value * .5);
     const outlet = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
-    if (outlet.pan) outlet.pan.value = (left ? -1 : 1) * (.13 + index / station.score.length * .57);
+    if (outlet.pan) outlet.pan.value = pan;
     outlet.connect(destination);
     let remaining = voice.partials.length;
     voice.partials.forEach(([ratio, volume], n) => {
@@ -48,6 +50,17 @@
     });
   }
 
+  function addEcho(ctx, source, destination) {
+    const echo = ctx.createDelay(.8);
+    echo.delayTime.value = .246;
+    const level = ctx.createGain();
+    level.gain.value = .20;
+    source.connect(echo);
+    echo.connect(level);
+    level.connect(destination);
+    level.connect(echo);
+  }
+
   class ReceiverSound {
     constructor() {
       this.ctx = null;
@@ -72,14 +85,7 @@
 
       this.ink = ctx.createGain();
       this.ink.connect(this.master);
-      const echo = ctx.createDelay(.8);
-      echo.delayTime.value = .246;
-      const echoLevel = ctx.createGain();
-      echoLevel.gain.value = .20;
-      this.ink.connect(echo);
-      echo.connect(echoLevel);
-      echoLevel.connect(this.master);
-      echoLevel.connect(echo);
+      addEcho(ctx, this.ink, this.master);
 
       const noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
       const samples = noise.getChannelData(0);
@@ -134,6 +140,7 @@
       this.cursor = 0;
       this.events = [];
       this.next = this.ctx.currentTime + .035;
+      this.mix();
       this.master.gain.cancelScheduledValues(this.ctx.currentTime);
       this.master.gain.setTargetAtTime(.65, this.ctx.currentTime, .03);
       this.schedule();
@@ -168,7 +175,11 @@
         const index = left ? count * 2 - this.cursor - 1 : this.cursor;
         const sameInk = index > 0 && Math.abs(station.score[index] - station.score[index-1]) < .02;
         const rest = sameInk && index % 4 === 3;
-        if (!rest && this.clarity > .025) playMark(this.ctx, this.ink, station, index, left, this.next);
+        if (!rest && this.clarity > .025) {
+          const previous = station.score[Math.max(0, index - 1)];
+          const pan = (left ? -1 : 1) * (.13 + index / count * .57);
+          playMark(this.ctx, this.ink, station, station.score[index], previous, pan, this.next);
+        }
         this.events.push({time: this.next, index, left, rest});
         const breath = (this.cursor + 1) % count === 0 ? 1.55 : 1;
         const swing = index % 2 === 0 ? 1.045 : .955;
@@ -184,6 +195,48 @@
         if (this.events[i].time <= now) return this.events[i];
       }
       return null;
+    }
+
+    async openPickup() {
+      const intent = ++this.intent;
+      if (!this.ctx) this.setup();
+      await this.ctx.resume();
+      if (intent !== this.intent) return false;
+      if (this.ctx.state !== 'running') throw new Error('Audio output is unavailable.');
+      const now = this.ctx.currentTime;
+      this.hiss.gain.setTargetAtTime(0, now, .02);
+      this.ink.gain.setTargetAtTime(1, now, .02);
+      this.master.gain.cancelScheduledValues(now);
+      this.master.gain.setTargetAtTime(.65, now, .015);
+      return true;
+    }
+
+    touch(station, mark, previous) {
+      playMark(this.ctx, this.ink, station, mark.value, previous.value, (mark.x - .5) * 1.6,
+        this.ctx.currentTime + .008);
+    }
+
+    static pitchName(station, value) {
+      const midi = Math.round(69 + 12 * Math.log2(frequencyFor(station, value) / 440));
+      const names = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+      return names[midi % 12] + (Math.floor(midi / 12) - 1);
+    }
+
+    static async renderCut(station, marks) {
+      const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const duration = marks.reduce((seconds, mark) => seconds + mark.delay, 0) + 2.5;
+      const ctx = new Offline(2, Math.ceil(duration * 44100), 44100);
+      const ink = ctx.createGain();
+      ink.gain.value = .65;
+      ink.connect(ctx.destination);
+      addEcho(ctx, ink, ctx.destination);
+      let time = .02;
+      marks.forEach((mark, i) => {
+        time += mark.delay;
+        const previous = marks[Math.max(0, i - 1)].value;
+        playMark(ctx, ink, station, mark.value, previous, (mark.x - .5) * 1.6, time);
+      });
+      return ctx.startRendering();
     }
   }
 
