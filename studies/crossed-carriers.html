@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossed carriers · The Moth Receiver</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100svh; background: #171d1c; color: #e7deca; display: grid; align-content: center; justify-items: center; font: 1rem/1.5 Georgia, serif }
+  main { width: min(90vw, 42rem); padding: 2rem 0 }
+  h1 { font-weight: normal; font-size: clamp(2.4rem, 8vw, 5rem); letter-spacing: -.05em; line-height: 1; margin: .4em 0 }
+  p { max-width: 39em }
+  label { display: flex; align-items: center; gap: 1rem; font: .9rem monospace }
+  input { flex: 1; accent-color: #e88751 }
+  canvas { width: 100%; aspect-ratio: 1.8; margin: 1rem 0; border-block: 1px solid #5b6258 }
+  a { color: #deb384 }
+</style>
+<main>
+  <h1>Crossed carriers</h1>
+  <p>Two tones go in at right angles. Somewhere in the interference there ought to be a pair of wings.</p>
+  <canvas width="1120" height="620" role="img" aria-label="Two mirrored bundles of copper oscillator lines"></canvas>
+  <label>Coil spacing <input type="range" min="14" max="90" value="44"></label>
+</main>
+<script>
+  const canvas = document.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const dial = document.querySelector('input');
+  function draw() {
+    const spacing = Number(dial.value) / 100;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let coil = 0; coil < 58; coil += 1) {
+      ctx.beginPath();
+      const shift = (coil / 58 - .5) * spacing;
+      for (let sample = 0; sample <= 960; sample += 1) {
+        const t = sample / 960 * Math.PI * 2;
+        const x = 560 + 445 * Math.sin(t) * (.8 + .2 * Math.cos(3 * t + shift));
+        const y = 310 + 195 * Math.sin(2 * t + shift) + 35 * Math.cos(5 * t - shift * 3);
+        if (sample === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = coil % 6 === 0 ? '#eca367' : 'rgba(217, 171, 126, .37)';
+      ctx.lineWidth = coil % 6 === 0 ? 1.4 : .75;
+      ctx.stroke();
+    }
+  }
+  dial.addEventListener('input', draw);
+  draw();
+</script>
+</html>
