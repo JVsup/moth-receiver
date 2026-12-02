@@ -199,10 +199,11 @@
     byId('announcement').textContent = message;
   }
 
-  function rememberDial() {
+  function rememberDial(atReceiver = false) {
     try {
       const url = new URL(location.href);
       url.searchParams.set('dial', frequency.toFixed(1));
+      if (atReceiver === true) url.hash = 'receiver';
       history.replaceState(null, '', url);
     } catch { /* The whole receiver also works from file hosts with opaque origins. */ }
   }
@@ -251,9 +252,9 @@
     else drawNeedle();
   }
 
-  function tuneTo(station) {
+  function tuneTo(station, atReceiver = false) {
     setFrequency(station.frequency);
-    rememberDial();
+    rememberDial(atReceiver);
     announce(station.name + ', ' + station.frequency + ' megahertz.');
   }
 
@@ -318,8 +319,9 @@
       ctx.beginPath();
       for (let i = 0; i <= 560; i += 1) {
         const t = i / 560 * Math.PI * 2;
-        const x = w * (.5 + .52 * Math.sin(t) * (.8 + .2 * Math.cos(3*t + shift)));
-        const y = h * (.52 + .31 * Math.sin(2*t + shift) + .06 * Math.cos(5*t - 3*shift));
+        const [u,v] = window.mothCoil(t,shift);
+        const x = w * (.5 + .52 * u);
+        const y = h * (.52 + .31 * v);
         if (i === 0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
       }
       ctx.strokeStyle = coil % 5 === 0 ? '#794028' : 'rgba(146,82,45,.57)';
@@ -329,7 +331,7 @@
   }
 
   dial.addEventListener('input', () => setFrequency(Number(dial.value)));
-  dial.addEventListener('change', rememberDial);
+  dial.addEventListener('change', () => rememberDial());
   byId('previous').addEventListener('click', () => stepStation(-1));
   byId('next').addEventListener('click', () => stepStation(1));
   listen.addEventListener('click', toggleSound);
@@ -338,7 +340,7 @@
     entry.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
       event.preventDefault();
-      tuneTo(stations[i]);
+      tuneTo(stations[i], true);
       byId('receiver').scrollIntoView({block:'start', behavior: reduced.matches ? 'instant' : 'smooth'});
       dial.focus({preventScroll:true});
     });

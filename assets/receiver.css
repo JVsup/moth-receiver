@@ -148,7 +148,10 @@ h1 em { padding-right: .04em }
 .notebook-spread { display: grid; grid-template-columns: 1fr 1.7fr; align-items: start; gap: clamp(2rem, 6vw, 6rem) }
 .coil-figure { background: #e6e1d2 url("paper.png"); border: 1px solid #ccc9b8; padding: .8rem 1rem }
 #coil-drawing { display: block; width: 100%; height: auto; aspect-ratio: 2.18 }
-.coil-figure figcaption { font-size: .86rem; text-align: center; color: #684731; padding: .28rem 0 .1rem }
+.coil-figure figcaption { display: flex; flex-direction: column; align-items: center; gap: .55rem; font-size: .86rem; text-align: center; color: #684731; padding: .28rem 0 .3rem }
+.coil-play { display: inline-flex; align-items: center; justify-content: center; gap: .54rem; color: var(--ink); background: transparent; padding: .42rem .7rem; border: 1px solid #a7987f; border-radius: 2px; font-size: .91rem }
+.coil-play:hover { background: #e0d9c7 }
+.coil-play[hidden] { display: none }
 .bench-pages { border-top: 1px solid var(--rule) }
 .bench-pages details { border-bottom: 1px solid var(--rule); padding: .76rem 0 }
 .bench-pages summary { cursor: pointer; list-style: none; font: 400 1.73rem/1.18 var(--serif); display: flex; justify-content: space-between; align-items: center; gap: 1rem }
@@ -192,7 +195,7 @@ dialog::backdrop { background: #111a16bd }
   .specimen-object { inset: 1.6rem .5rem 1.4rem }
   .facts { padding-left: .9rem }
 }
-@media (max-width: 46rem) {
+@media (max-width: 53rem) {
   .shell { width: calc(100% - 2.25rem) }
   .masthead-inner { min-height: 3.9rem; gap: .75rem }
   .imprint { font-size: 1rem; gap: .4rem }
@@ -249,10 +252,15 @@ dialog::backdrop { background: #111a16bd }
   .facts { padding: 0; border: 0; display: flex; gap: 1.3rem; flex-wrap: wrap }
   .facts div { gap: .4rem }
 }
-@media (max-width: 23.75rem) {
+@media (max-width: 26.5rem) {
+  .imprint { line-height: 1.12 }
+  .imprint-line { display: block }
+}
+@media (max-width: 23rem) {
   .shell { width: calc(100% - 1.55rem) }
   .masthead-inner { flex-wrap: wrap; gap: 0; align-content: center; padding-top: .6rem }
   .masthead nav { justify-content: space-between; width: 100%; min-height: 2.3rem }
+  .imprint-line { display: inline }
   .specimen-heading { display: block }
 }
 @media (prefers-reduced-motion: reduce) {

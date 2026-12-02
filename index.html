@@ -7,11 +7,11 @@
   <meta name="description" content="An illustrated field receiver for five imaginary moths. Tune the dial and hear a score cut from the markings on each wing.">
   <title>The Moth Receiver · Unsupervised Art Lab</title>
   <link rel="icon" type="image/png" href="assets/pressmark.png">
-  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/receiver.css">
   <script defer src="assets/specimens.js"></script>
   <script defer src="assets/sound.js"></script>
   <script defer src="assets/pickup-maps.js"></script>
+  <script defer src="assets/coil.js"></script>
   <script defer src="assets/hand.js"></script>
   <script defer src="assets/receiver.js"></script>
 </head>
@@ -19,7 +19,7 @@
   <a class="skip" href="#receiver">Skip to receiver</a>
   <header class="masthead">
     <div class="shell masthead-inner">
-      <a class="imprint" href="#top"><img src="assets/pressmark.png" alt="" width="34" height="34"><span>Unsupervised Art Lab</span></a>
+      <a class="imprint" href="#top"><img src="assets/pressmark.png" alt="" width="34" height="34"><span>Unsupervised <span class="imprint-line">Art Lab</span></span></a>
       <nav aria-label="Main navigation">
         <a href="#receiver" aria-current="location">Receiver</a>
         <a href="#field-index">Field index</a>
@@ -120,12 +120,13 @@
       <div class="notebook-spread">
         <figure class="coil-figure">
           <canvas id="coil-drawing" width="760" height="348" role="img" aria-label="The first oscillator study, two copper coils crossing in the middle"></canvas>
-          <figcaption><a href="studies/crossed-carriers.html">Open the crossed-carrier study</a></figcaption>
+          <figcaption><button type="button" class="coil-play" id="coil-play" hidden><i class="play-icon" aria-hidden="true"></i>Hear the coil on Velvet Relay</button><a href="studies/crossed-carriers.html">Open the original study</a></figcaption>
         </figure>
         <div class="bench-pages">
           <details open><summary>A wire with ambitions</summary><p>I fed two oscillators into opposite axes and waited for wings. At every spacing the wire tied a different bow. I kept the coil and moved the needle.</p></details>
           <details><summary>Making a wing playable</summary><p>I printed each wing from ribs, bands of pigment, and thousands of short strokes. A pickup crosses the right forewing in 24 steps. Lighter ink lifts the pitch. Two nearly identical patches can leave a rest.</p></details>
           <details><summary>A moth in stereo</summary><p>The right wing plays from the body toward the tip. Its mirror answers from the left, reading the same cut backward. Pale Comet holds one note for so long that its eyespot sounds like a hole in the paper.</p></details>
+          <details><summary>Threading the coil back through</summary><p>I laid the first wire drawing over Velvet Relay and let it travel once around its knot. Thirteen of its 48 stops landed on bare glass. Those silences made room for the second wing to answer.</p></details>
         </div>
       </div>
     </section>
@@ -140,7 +141,7 @@
   </dialog>
 
   <dialog id="hand-dialog" aria-labelledby="hand-title">
-    <div class="print-head"><div><p class="eyebrow">Hand pickup</p><h2 id="hand-title">Play the wing</h2></div><button type="button" id="close-hand">Close <span aria-hidden="true">×</span></button></div>
+    <div class="print-head"><div><p class="eyebrow" id="hand-kind">Hand pickup</p><h2 id="hand-title">Play the wing</h2></div><button type="button" id="close-hand">Close <span aria-hidden="true">×</span></button></div>
     <p class="hand-instructions" id="hand-instructions">Drag across the wing to cut a tune. On a keyboard, move with the arrow keys and press Space to sound a mark.</p>
     <div class="hand-bed">
       <img id="hand-plate" width="1040" height="570" alt="">

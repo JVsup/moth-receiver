@@ -44,7 +44,7 @@
     const book = new Map();
     const limit = 48;
     let station, pigment, cut, cursor, lastTap, pointer;
-    let ready = null, version = 0, generation = 0;
+    let ready = null, version = 0, generation = 0, coilStudy = false;
     let replayTimer = 0, playing = false, rendering = false;
 
     function feedback(message, visible = false) {
@@ -58,6 +58,20 @@
       const row = Math.min(maps.height - 1, Math.max(0, Math.floor(y * maps.height)));
       const value = pigment.charCodeAt(row * maps.width + col);
       return value ? (value - 1) / 254 : null;
+    }
+
+    function cutCoil() {
+      const marks = [];
+      let previousStep = 0;
+      for (let i = 0; i < 48; i += 1) {
+        const [u,v] = window.mothCoil(i / 48 * Math.PI * 2, 0);
+        const x = .5 + .50 * u, y = .43 + .20 * v;
+        const value = lightAt(x,y);
+        if (value === null) continue;
+        marks.push({x,y,value,delay: marks.length ? (i - previousStep) * .155 : 0});
+        previousStep = i;
+      }
+      return marks;
     }
 
     function describe() {
@@ -197,7 +211,7 @@
       buttons();
       feedback('The cut has been cleared.');
     });
-    get('replay-cut').addEventListener('click', async () => {
+    async function replay() {
       if (playing) { haltReplay(); return; }
       const mine = ++generation;
       playing = true;
@@ -216,7 +230,8 @@
         else { playing = false; buttons(); }
       }
       step();
-    });
+    }
+    get('replay-cut').addEventListener('click', replay);
 
     const offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     get('save-cut').hidden = !offline;
@@ -232,7 +247,7 @@
         const url = URL.createObjectURL(waveFile(result));
         const link = document.createElement('a');
         link.href = url;
-        link.download = specimen.slug + '-hand-cut.wav';
+        link.download = specimen.slug + (coilStudy ? '-crossed-carriers.wav' : '-hand-cut.wav');
         document.body.append(link);
         link.click();
         link.remove();
@@ -247,12 +262,17 @@
     });
 
     get('open-hand').hidden = false;
-    get('open-hand').addEventListener('click', () => {
+    get('coil-play').hidden = false;
+    function openHand(specimen, useCoil) {
       hush();
-      station = selected();
+      station = specimen;
+      coilStudy = useCoil;
       pigment = atob(maps.plates[station.slug]);
-      if (!book.has(station.slug)) book.set(station.slug, []);
-      cut = book.get(station.slug);
+      if (coilStudy) cut = cutCoil();
+      else {
+        if (!book.has(station.slug)) book.set(station.slug, []);
+        cut = book.get(station.slug);
+      }
       const last = cut[cut.length - 1];
       if (last) point(last.x,last.y);
       else point(...station.points[10]);
@@ -260,6 +280,7 @@
       pointer = null;
       ready = null;
       version += 1;
+      get('hand-kind').textContent = coilStudy ? 'Crossed carriers · Notebook study' : 'Hand pickup';
       get('hand-title').textContent = station.name;
       get('hand-plate').src = 'assets/plates/' + station.slug + '.webp';
       get('hand-plate').alt = station.description;
@@ -269,19 +290,30 @@
       dialog.showModal();
       draw();
       canvas.focus({preventScroll:true});
+      if (coilStudy) replay();
+    }
+    get('open-hand').addEventListener('click', () => openHand(selected(),false));
+    get('coil-play').addEventListener('click', () => {
+      const velvet = window.MothSpecimens.find(specimen => specimen.slug === 'velvet');
+      openHand(velvet,true);
     });
-    get('close-hand').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => {
+    function closeHand() {
       haltReplay();
       version += 1;
       pointer = null;
       ready = null;
       sound.stop();
+      dialog.close();
+    }
+    get('close-hand').addEventListener('click', closeHand);
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      closeHand();
     });
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
       const r = dialog.getBoundingClientRect();
-      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeHand();
     });
     function park() {
       if (dialog.open) {

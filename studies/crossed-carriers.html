@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crossed carriers · The Moth Receiver</title>
+<link rel="icon" type="image/png" href="../assets/pressmark.png">
 <style>
   * { box-sizing: border-box }
   body { margin: 0; min-height: 100svh; background: #171d1c; color: #e7deca; display: grid; align-content: center; justify-items: center; font: 1rem/1.5 Georgia, serif }
@@ -22,6 +23,7 @@
   <label>Coil spacing <input type="range" min="14" max="90" value="44"></label>
   <a class="return" href="../index.html#notebook">Return to the notebook</a>
 </main>
+<script src="../assets/coil.js"></script>
 <script>
   const canvas = document.querySelector('canvas');
   const ctx = canvas.getContext('2d');
@@ -34,8 +36,9 @@
       const shift = (coil / 58 - .5) * spacing;
       for (let sample = 0; sample <= 960; sample += 1) {
         const t = sample / 960 * Math.PI * 2;
-        const x = 560 + 445 * Math.sin(t) * (.8 + .2 * Math.cos(3 * t + shift));
-        const y = 310 + 195 * Math.sin(2 * t + shift) + 35 * Math.cos(5 * t - shift * 3);
+        const [u, v] = window.mothCoil(t, shift);
+        const x = 560 + 445 * u;
+        const y = 310 + 195 * v;
         if (sample === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
