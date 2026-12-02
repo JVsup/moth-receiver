@@ -172,6 +172,9 @@ dialog::backdrop { background: #111a16bd }
 .print-sheet img { width: auto; height: auto; max-width: 100%; max-height: 68svh; display: block; box-shadow: 0 2px 6px #34332b3d }
 .print-foot p { font-size: .91rem; color: var(--soft) }
 .print-foot a { display: inline-block; background: var(--ink); color: var(--paper); padding: .49rem .85rem; text-decoration: none; white-space: nowrap; font-size: .91rem }
+.print-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem }
+.print-actions button { padding: .45rem .7rem; color: var(--ink); border: 1px solid #969782; background: transparent; font-size: .91rem; white-space: nowrap }
+.print-actions button:disabled { opacity: .5 }
 #hand-dialog { width: min(48rem, calc(100% - 1.5rem)) }
 #hand-dialog .print-head .eyebrow { color: var(--red); margin: .15rem 0 .25rem }
 .hand-instructions { padding: .7rem 1rem; font-size: .95rem; line-height: 1.4; color: var(--soft) }
@@ -265,4 +268,14 @@ dialog::backdrop { background: #111a16bd }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important }
+}
+@page moth-card { size: 7in 5in; margin: 0 }
+@media print {
+  body.proofing { page: moth-card; margin: 0; padding: 0; background: white }
+  body.proofing > :not(#print-dialog) { display: none !important }
+  #print-dialog[open] { page: moth-card; position: static; display: block; inset: auto; margin: 0; padding: 0; width: 7in; height: 5in; max-width: none; max-height: none; overflow: hidden; border: 0; border-radius: 0; box-shadow: none }
+  #print-dialog::backdrop { background: transparent }
+  #print-dialog .print-head, #print-dialog .print-foot { display: none }
+  #print-dialog .print-sheet { display: block; width: 100%; height: 100%; padding: 0; margin: 0 }
+  #print-dialog .print-sheet img { display: block; width: 100%; height: 100%; max-width: none; max-height: none; box-shadow: none }
 }

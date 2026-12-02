@@ -356,13 +356,21 @@
     event.preventDefault();
     const station = stations[nearest];
     const path = 'assets/prints/' + station.slug + '.png';
-    byId('print-image').src = path;
-    byId('print-image').alt = 'Field print of ' + station.name + ' at ' + station.frequency +
+    const printImage = byId('print-image');
+    printImage.src = path;
+    printImage.alt = 'Field print of ' + station.name + ' at ' + station.frequency +
       ' megahertz. ' + station.description + ' ' + station.note + ' The 24 marks below trace the right forewing.';
+    byId('print-paper').disabled = !printImage.complete || !printImage.naturalWidth;
     byId('print-caption').textContent = station.name + ' · ' + station.frequency.toFixed(1) + ' MHz';
     byId('download').href = path;
     byId('download').download = station.slug + '-field-print.png';
+    document.body.classList.add('proofing');
     dialog.showModal();
+  });
+  byId('print-image').addEventListener('load', () => { byId('print-paper').disabled = false; });
+  byId('print-paper').addEventListener('click', () => window.print());
+  dialog.addEventListener('close', () => {
+    if (!dialog.open) document.body.classList.remove('proofing');
   });
   byId('close-print').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
